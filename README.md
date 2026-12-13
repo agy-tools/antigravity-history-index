@@ -2,6 +2,11 @@
 
 **English** | [简体中文](./README_ZH.md)
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#key-features)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#30-second-quick-install)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
+
 > Cure your "AI chat window hoarding": give **Google Antigravity** a **zero-idle-memory, cross-project, delete-safe** permanent conversation memory using pure Python stdlib + SQLite FTS5.
 
 ---
@@ -84,6 +89,9 @@ python history_search.py show <conv_id_prefix> 10
 
 # Expand N turns before and after a specific step
 python history_search.py around <conv_id_prefix> <step_number> 3
+
+# Export a full conversation to a clean Markdown file
+python history_search.py export <conv_id_prefix> [output.md]
 ```
 
 ---

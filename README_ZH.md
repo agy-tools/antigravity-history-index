@@ -2,6 +2,11 @@
 
 [English](./README.md) | **简体中文**
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#核心特性)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#30-秒一键安装)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
+
 > 治好你的「AI 窗口囤积症」：用纯 Python 标准库 + SQLite FTS5，给 **Google Antigravity** 加上**零内存、跨项目、删窗口也不丢**的永久记忆库。
 
 ---
@@ -84,6 +89,9 @@ python history_search.py show <会话ID前8位> 10
 
 # 展开指定 step 前后各 N 条上下文
 python history_search.py around <会话ID前8位> <step编号> 3
+
+# 将完整会话一键导出为干净的 Markdown 文件
+python history_search.py export <会话ID前8位> [输出路径.md]
 ```
 
 ---

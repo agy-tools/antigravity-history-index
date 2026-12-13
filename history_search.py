@@ -419,6 +419,35 @@ def cmd_around(conv_prefix: str, target_step: int, radius: int = 3, auto_sync: b
         print(f"[{ts}] [{role}] (step {step_idx}){marker}\n{body}\n" + "-" * 40)
 
 
+def cmd_export(conv_prefix: str, out_path: str | None = None, auto_sync: bool = True):
+    BASE_DIR.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    if auto_sync:
+        sync_db(conn, full=False, quiet=True)
+    matches = conn.execute(
+        "SELECT conv_id FROM indexed_files WHERE conv_id LIKE ?",
+        (f"{conv_prefix}%",),
+    ).fetchall()
+    if not matches:
+        print(f"未找到前缀为 '{conv_prefix}' 的会话。")
+        conn.close()
+        return
+    conv_id = matches[0][0]
+    rows = conn.execute(
+        "SELECT step_index, role, created_at, content FROM messages WHERE conv_id = ? ORDER BY id ASC",
+        (conv_id,),
+    ).fetchall()
+    conn.close()
+
+    target = Path(out_path) if out_path else Path(f"conversation-{conv_id[:8]}.md")
+    lines = [f"# Conversation {conv_id}\n", f"> Exported messages: {len(rows)}\n"]
+    for step_idx, role, created_at, content in rows:
+        ts = (created_at or "")[:19].replace("T", " ")
+        lines.append(f"\n## [{role}] {ts} (step {step_idx})\n\n{content.strip()}\n")
+    target.write_text("\n".join(lines), encoding="utf-8")
+    print(f"已导出 {len(rows)} 条消息 -> {target.resolve()}")
+
+
 def main():
     if sys.stdout is not None and sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -433,7 +462,8 @@ def main():
             "  python history_search.py search <关键词> [条数] [--relevant]\n"
             "  python history_search.py recent [条数] [--all]\n"
             "  python history_search.py show <会话ID前缀> [最后N条]\n"
-            "  python history_search.py around <会话ID前缀> <step> [前后条数]"
+            "  python history_search.py around <会话ID前缀> <step> [前后条数]\n"
+            "  python history_search.py export <会话ID前缀> [输出路径.md]"
         )
         sys.exit(1)
 
@@ -460,6 +490,9 @@ def main():
     elif cmd == "around" and len(args) >= 3 and args[2].isdigit():
         radius = int(args[3]) if len(args) >= 4 and args[3].isdigit() else 3
         cmd_around(args[1], int(args[2]), radius=radius, auto_sync=auto_sync)
+    elif cmd == "export" and len(args) >= 2:
+        out_path = args[2] if len(args) >= 3 else None
+        cmd_export(args[1], out_path=out_path, auto_sync=auto_sync)
     else:
         print("参数错误。")
         sys.exit(1)
