@@ -44,7 +44,7 @@
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/a291171265-web/antigravity-history-index.git
+git clone https://github.com/agy-tools/antigravity-history-index.git
 cd antigravity-history-index
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
@@ -52,7 +52,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/a291171265-web/antigravity-history-index.git
+git clone https://github.com/agy-tools/antigravity-history-index.git
 cd antigravity-history-index
 chmod +x install.sh && ./install.sh
 ```
